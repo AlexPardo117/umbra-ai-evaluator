@@ -1,5 +1,6 @@
 import os
 import json
+import sys 
 
 def analyze_metrics_with_ai(coverage_file="coverage.json", complexity_file="cc_report.json"):
     print("=== AGENTE DE IA: EVALUADOR DE CALIDAD DE SOFTWARE ===")
@@ -35,6 +36,9 @@ def analyze_metrics_with_ai(coverage_file="coverage.json", complexity_file="cc_r
         json.dump(ai_report, f, indent=4)
         
     print(f"Resultado IA: {verdict} | Riesgo: {risk_level}")
+
+    if verdict == "RECHAZADO":
+        sys.exit(1)
 
 if __name__ == "__main__":
     analyze_metrics_with_ai()
